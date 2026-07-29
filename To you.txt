@@ -1,0 +1,150 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> To Khyler 🙈</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* { box-sizing: border-box; }
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+background: linear-gradient(135deg, #a1c4fd, #4a7fd6);
+font-family: 'Segoe UI', Arial, sans-serif;
+overflow: hidden;
+text-align: center;
+}
+#container {
+padding: 20px;
+max-width: 90%;
+}
+h1 {
+color: #6b2737;
+font-size: 2rem;
+margin-bottom: 10px;
+transition: font-size 0.3s ease;
+}
+#subtext {
+color: #6b2737;
+font-size: 1.1rem;
+margin-bottom: 30px;
+min-height: 30px;
+}
+.btn-area {
+position: relative;
+height: 150px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 20px;
+}
+button {
+border: none;
+border-radius: 50px;
+padding: 15px 35px;
+font-size: 1.2rem;
+cursor: pointer;
+font-weight: bold;
+transition: all 0.25s ease;
+}
+#yesBtn {
+background: #ff4d6d;
+color: white;
+box-shadow: 0 4px 15px rgba(255, 77, 109, 0.5);
+}
+#yesBtn:hover {
+background: #ff1f4b;
+}
+#noBtn {
+background: #ddd;
+color: #444;
+position: absolute;
+top: 50%;
+left: 60%;
+transform: translate(-50%, -50%);
+}
+#heart {
+font-size: 3rem;
+margin-top: 20px;
+display: none;
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+<h1 id="question">Khyler, will you be my girlfriend?</h1>
+<div id="subtext"></div>
+<div class="btn-area">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+<div id="heart">💖</div>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const question = document.getElementById('question');
+const subtext = document.getElementById('subtext');
+const heart = document.getElementById('heart');
+const btnArea = document.querySelector('.btn-area');
+
+let noClicks = 0;
+let yesScale = 1;
+const maxNoClicks = 7;
+
+function moveNoButton() {
+const areaRect = btnArea.getBoundingClientRect();
+const btnWidth = noBtn.offsetWidth;
+const btnHeight = noBtn.offsetHeight;
+
+const maxX = areaRect.width - btnWidth;
+const maxY = areaRect.height - btnHeight;
+
+const randX = Math.random() * maxX;
+const randY = Math.random() * maxY;
+
+noBtn.style.transform = 'none';
+noBtn.style.left = randX + 'px';
+noBtn.style.top = randY + 'px';
+}
+
+noBtn.addEventListener('mouseover', moveNoButton);
+noBtn.addEventListener('click', () => {
+noClicks++;
+subtext.textContent = 'wrong answer 🙅‍♀️';
+
+yesScale += 0.4;
+yesBtn.style.fontSize = (1.2 * yesScale) + 'rem';
+yesBtn.style.padding = (15 * yesScale) + 'px ' + (35 * yesScale) + 'px';
+
+moveNoButton();
+
+if (noClicks >= maxNoClicks) {
+noBtn.style.display = 'none';
+subtext.textContent = 'just say yes already 😏';
+}
+});
+
+yesBtn.addEventListener('click', () => {
+question.style.display = 'none';
+subtext.textContent = '';
+noBtn.style.display = 'none';
+yesBtn.style.display = 'none';
+heart.style.display = 'block';
+
+const finalMessage = document.createElement('h2');
+finalMessage.style.color = '#6b2737';
+finalMessage.textContent = "come outside with your answer, i'll be waiting🙈";
+document.getElementById('container').appendChild(finalMessage);
+});
+</script>
+
+</body>
+</html>
